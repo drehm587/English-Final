@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerusalem 1167 AD - Museum of the Crusader Era</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --stone-light: #e8dcc8;
+            --stone-dark: #8b7355;
+            --marble: #f5f0e8;
+            --bronze: #cd7f32;
+            --gold: #d4af37;
+            --crimson: #8b0000;
+            --emerald: #2d5f4c;
+            --deep-blue: #1a2b4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--stone-light) 0%, var(--marble) 50%, var(--stone-light) 100%);
+            color: var(--deep-blue);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .museum-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Classical Border Decorations */
+        .border-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(90deg, var(--bronze) 0%, var(--gold) 50%, var(--bronze) 100%);
+            box-shadow: 0 4px 20px rgba(205, 127, 50, 0.3);
+        }
+
+        .border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(90deg, var(--bronze) 0%, var(--gold) 50%, var(--bronze) 100%);
+            box-shadow: 0 -4px 20px rgba(205, 127, 50, 0.3);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: 
+                radial-gradient(ellipse at top, rgba(212, 175, 55, 0.1) 0%, transparent 70%),
+                linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--crimson);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--stone-dark);
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 2px;
+            animation: slideDown 1.2s ease-out;
+        }
+
+        .year {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-top: 10px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            animation: slideDown 1.4s ease-out;
+        }
+
+        /* Landing Page */
+        .landing {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--deep-blue);
+            opacity: 0;
+            animation: fadeIn 2s ease-out 0.5s forwards;
+        }
+
+        .intro-text::first-letter {
+            font-size: 3.5rem;
+            font-weight: 600;
+            float: left;
+            line-height: 1;
+            margin: 5px 10px 0 0;
+            color: var(--crimson);
+        }
+
+        /* Wings Gallery */
+        .wings-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 40px 80px;
+        }
+        
+        .wings-gallery .wing-card:nth-child(4),
+        .wings-gallery .wing-card:nth-child(5) {
+            grid-column: span 1;
+        }
+        
+        @media (max-width: 1200px) {
+            .wings-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* --- THEMATIC BUTTON STYLING --- */
+        .wing-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(245,240,232,0.8) 100%);
+            border: 3px solid var(--bronze);
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s ease-out forwards;
+
+            /* Image Styling */
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            min-height: 300px;
+            
+            /* Text Alignment/Readability */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .wing-card:nth-child(1) { animation-delay: 0.2s; }
+        .wing-card:nth-child(2) { animation-delay: 0.4s; }
+        .wing-card:nth-child(3) { animation-delay: 0.6s; }
+        .wing-card:nth-child(4) { animation-delay: 0.8s; }
+        .wing-card:nth-child(5) { animation-delay: 1.0s; }
+
+        /* Image Overlays for Readability */
+        .wing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            transition: background-color 0.4s;
+            z-index: 1;
+        }
+        
+        .wing-card:hover::before {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            left: 100%;
+        }
+
+        .wing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 60px rgba(139, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            border-color: var(--gold);
+        }
+
+        .wing-icon {
+            display: none;
+        }
+
+        .wing-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        .wing-card p {
+            font-size: 1.1rem;
+            color: #f0f0f0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            line-height: 1.8;
+            margin-bottom: 0;
+            z-index: 2;
+        }
+
+        /* --- MAPPING IMAGES TO BUTTONS --- */
+        .wings-gallery .wing-card:nth-child(1) {
+            background-image: url('kingdom of jerusalem flag.jpg');
+        }
+
+        .wings-gallery .wing-card:nth-child(2) {
+            background-image: url('map of jerusalem.jpg');
+        }
+
+        .wings-gallery .wing-card:nth-child(3) {
+            background-image: url('Crusader knight.jpg');
+        }
+
+        .wings-gallery .wing-card:nth-child(4) {
+            background-image: url('saladin.jpg');
+        }
+
+        .wings-gallery .wing-card:nth-child(5) {
+            background-image: url('temple domini.jpg');
+        }
+        /* --- END OF THEMATIC BUTTON STYLING --- */
+
+        /* Exhibition Pages */
+        .exhibition-page {
+            display: none;
+            padding: 40px;
+            min-height: 100vh;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .exhibition-page.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .page-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--crimson);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.5rem;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            background: linear-gradient(135deg, var(--bronze), var(--gold));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .content-section {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            background: rgba(255,255,255,0.7);
+            padding: 50px;
+            border: 2px solid var(--stone-dark);
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            position: relative;
+        }
+
+        .content-section::before,
+        .content-section::after {
+            content: '❖';
+            position: absolute;
+            top: 20px;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .content-section::before { left: 20px; }
+        .content-section::after { right: 20px; }
+
+        .content-section h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--deep-blue);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--bronze);
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--crimson);
+            margin: 30px 0 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        .content-section li {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .content-section li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.05), rgba(212, 175, 55, 0.05));
+            border-left: 5px solid var(--crimson);
+            padding: 30px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 50px 0;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 30px;
+        }
+
+        /* Image and Diagram Styles */
+        .exhibit-image {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            display: block;
+            border: 5px solid var(--bronze);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: white;
+            padding: 10px;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: var(--stone-dark);
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            h1 { font-size: 3rem; }
+            .wings-gallery {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .content-section { padding: 30px; }
+            .back-button { top: 20px; left: 20px; padding: 12px 24px; }
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.3rem; }
+            .year { font-size: 1.8rem; }
+            header { padding: 60px 20px 40px; }
+            .landing, .wings-gallery { padding: 40px 20px; }
+            .exhibition-page { padding: 20px; }
+            .content-section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="border-decoration border-top"></div>
+    <div class="border-decoration border-bottom"></div>
+
+    <div class="museum-container">
+        <div id="landing" class="landing-page">
+            <header>
+                <h1>JERUSALEM</h1>
+                <div class="subtitle">Museum of the Crusader Era</div>
+                <div class="year">1167 AD</div>
+            </header>
+
+            <div class="landing">
+                <div class="intro-text">
+                    In the year 1167, Jerusalem stood as the beating heart of the Latin Kingdom, a city where three faiths collided amid stone walls and sacred ground. This was an age of iron faith and bloodied banners, where knights in white mantles guarded pilgrimage routes and Saracen warriors defended ancient lands. Step through these halls to witness the lives, struggles, and beliefs that defined this pivotal moment in medieval history.
+                </div>
+
+                <div class="wings-gallery">
+                    <div class="wing-card" onclick="showPage('knights')">
+                        <div class="wing-icon">⚔️</div>
+                        <h3>The Knight's Burden</h3>
+                        <p>Explore the personal struggles, spiritual conflicts, and daily hardships faced by Christian knights far from home in an unforgiving land.</p>
+                    </div>
+
+                    <div class="wing-card" onclick="showPage('geopolitics')">
+                        <div class="wing-icon">🏛️</div>
+                        <h3>The Divided City</h3>
+                        <p>Examine the complex geopolitical landscape where Christian, Jewish, and Muslim communities navigated power, faith, and survival.</p>
+                    </div>
+
+                    <div class="wing-card" onclick="showPage('templars')">
+                        <div class="wing-icon">🛡️</div>
+                        <h3>The Templar Order</h3>
+                        <p>Discover the warrior monks who took vows of poverty yet commanded fortunes, defending Christendom with sword and prayer.</p>
+                    </div>
+
+                    <div class="wing-card" onclick="showPage('saracens')">
+                        <div class="wing-icon">☪️</div>
+                        <h3>The Saracen Perspective</h3>
+                        <p>Witness the Muslim response to Crusader presence through military tradition, religious devotion, and cultural resilience.</p>
+                    </div>
+
+                    <div class="wing-card" onclick="showPage('sacred-sites')">
+                        <div class="wing-icon">🕌</div>
+                        <h3>Sacred Ground</h3>
+                        <p>Explore the holy sites that ignited centuries of conflict—where faith, politics, and blood converged on Jerusalem's ancient stones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="knights" class="exhibition-page">
+            <button class="back-button" onclick="showPage('landing')">← Return to Hall</button>
+            
+            <div class="page-header">
+                <h2>The Knight's Burden</h2>
+                <div class="subtitle">Personal Struggles in the Holy Land</div>
+            </div>
+
+            <div class="content-section">
+                <h3>The Weight of the Cross</h3>
+                <p>To be a knight in Jerusalem during 1167 was to carry burdens both physical and spiritual. These men had taken the cross, sworn oaths before God, and traveled thousands of miles to defend sacred ground. Yet the reality they found was far removed from the glorious vision preached in European cathedrals.</p>
+                
+                <div class="quote-box">
+                    "We came seeking martyrdom and glory, but found instead endless heat, strange diseases, and an enemy who knew every rock and wadi. Many nights I questioned whether God had truly called us here, or if we had merely answered the call of ambitious lords."
+                </div>
+
+                <h4>Physical Hardships</h4>
+                <p>The climate alone tested the endurance of European warriors unaccustomed to the Levantine heat. Knights wore heavy chainmail hauberks that could reach forty pounds, cooking them alive under the merciless sun. Dehydration claimed more lives than Muslim arrows in many engagements. The very armor that protected them in European forests became a death sentence in desert campaigns.</p>
+
+                <ul>
+                    <li>Water sources were contested territories, often controlled by Muslim forces who knew the land intimately</li>
+                    <li>Dysentery and other diseases ravaged crusader camps, with mortality rates exceeding battlefield casualties</li>
+                    <li>Supply lines stretched impossibly thin, forcing knights to rely on local provisions they often couldn't trust</li>
+                    <li>Wounds festered quickly in the heat, and medical knowledge was primitive at best</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Spiritual Crisis and Moral Conflict</h3>
+                <p>Beyond physical suffering lay deeper wounds. Knights had been promised spiritual rewards—absolution from sins, guaranteed entry to Paradise if they fell in battle. Yet the reality of occupation created moral quandaries that troubled even the most devout warriors.</p>
+
+                <h4>The Paradox of Holy War</h4>
+                <p>How does one reconcile Christ's message of mercy with the violence required to hold Jerusalem? Knights witnessed atrocities committed by fellow Christians against not only Muslims but also Eastern Christians and Jews. Some began to question whether their cause was truly righteous or merely another territorial conquest dressed in religious garb.</p>
+
+                <ul>
+                    <li>Looting of Christian communities during the First Crusade haunted the collective memory</li>
+                    <li>Treatment of Muslim and Jewish prisoners varied wildly, often depending on ransom potential rather than mercy</li>
+                    <li>Sexual morality collapsed in garrison towns, despite vows of chastity</li>
+                    <li>Wealth accumulated by successful knights contradicted their supposed spiritual mission</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Distance from Home</h3>
+                <p>Many knights left behind families they would never see again. By 1167, the crusader kingdoms had existed for nearly 70 years, and a generation of "Poulains"—native-born crusaders—had emerged. Yet newly arrived knights from Europe faced profound homesickness and cultural dislocation.</p>
+
+                <div class="quote-box">
+                    "My wife's face grows dim in memory. My children, if they still live, would not recognize their father. I have become more ghost than man, haunting these foreign streets while my soul yearns for Norman rain and the bells of my parish church."
+                </div>
+
+                <h4>The Impossibility of Return</h4>
+                <p>For many, the journey to Jerusalem was one-way. The expense, danger, and time required meant that taking the cross was often a permanent exile. This reality weighed heavily, creating a community of displaced warriors bound together by shared loss and purpose.</p>
+
+                <ul>
+                    <li>Letters from Europe took months to arrive, if they arrived at all</li>
+                    <li>Inheritance disputes back home went unresolved, estates fell into rival hands</li>
+                    <li>Cultural adaptation was necessary but viewed as corruption by purists</li>
+                    <li>Second-generation crusaders felt neither fully European nor fully Levantine</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="geopolitics" class="exhibition-page">
+            <button class="back-button" onclick="showPage('landing')">← Return to Hall</button>
+            
+            <div class="page-header">
+                <h2>The Divided City</h2>
+                <div class="subtitle">Geopolitics of Jerusalem in 1167</div>
+            </div>
+
+            <div class="content-section">
+                <h3>A Kingdom Under Siege</h3>
+                <p>By 1167, the Latin Kingdom of Jerusalem existed in a precarious state of siege mentality and fragile diplomacy. King Amalric I ruled from Jerusalem, but his kingdom was surrounded by Muslim powers who had never accepted the Crusader presence. The kingdom's survival depended on internal cohesion, external alliances, and military strength—all of which were constantly tested.</p>
+
+                <h4>The Christian Position</h4>
+                <p>The Crusader states controlled a narrow coastal strip and key inland cities including Jerusalem, but their territory was fractured and vulnerable. By 1167, the initial fervor of the First Crusade had cooled, replaced by the grinding reality of maintaining an overseas colonial enterprise.</p>
+
+                <ul>
+                    <li>The Latin Kingdom relied heavily on Italian maritime republics (Genoa, Venice, Pisa) for naval support and trade</li>
+                    <li>Constant warfare depleted manpower faster than reinforcements arrived from Europe</li>
+                    <li>Fortification became an obsession, with massive castles like Kerak and Montreal controlling key routes</li>
+                    <li>Byzantine relations remained complex—sometimes allies, often rivals, never fully trusted</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Muslim Powers: Division and Unity</h3>
+                <p>The Muslim response to the Crusader presence was initially fragmented. Fatimid Egypt, Seljuk Syria, and various Turkish atabegs competed for power, allowing the crusaders to exploit divisions. By 1167, however, the situation was changing dramatically.</p>
+
+                <h4>Nur ad-Din's Rising Power</h4>
+                <p>Nur ad-Din Zengi, ruler of Syria, represented the most significant Muslim threat to Jerusalem. Based in Damascus and Aleppo, he promoted jihad as a unifying ideology and slowly consolidated power. His military campaigns and propaganda were gradually shifting Muslim sentiment from division to coordinated resistance.</p>
+
+                <div class="quote-box">
+                    "The Franks prosper only through our disunity. When Muslims stand together, these invaders will be swept into the sea like sand before the wind."
+                </div>
+
+                <ul>
+                    <li>Nur ad-Din presented himself as champion of Sunni orthodoxy against both crusaders and Shia Fatimids</li>
+                    <li>He rebuilt mosques, established madrasas, and patronized scholars to legitimize his rule</li>
+                    <li>Military pressure on crusader territories intensified throughout the 1160s</li>
+                    <li>His general, Shirkuh, would soon intervene decisively in Egypt with a young commander named Saladin</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The Egyptian Question</h3>
+                <p>Egypt in 1167 was the great prize both crusaders and Syrians sought to control. The Fatimid Caliphate was collapsing, its child-caliph powerless, its viziers murdered in palace coups with alarming regularity. Both Amalric I and Nur ad-Din launched campaigns to control Egypt, knowing it would tip the regional balance of power.</p>
+
+                <h4>Crusader Ambitions</h4>
+                <p>King Amalric I became obsessed with Egypt's wealth and strategic value. Between 1163 and 1169, he would launch five campaigns into the Nile Delta. In 1167, his forces briefly occupied Cairo itself, but could not hold it. These Egyptian adventures would ultimately prove disastrous, draining resources and uniting Muslim opposition.</p>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The Jewish Community</h3>
+                <p>Jerusalem's Jewish population occupied the most precarious position of all. Massacred during the First Crusade's conquest of the city in 1099, Jews were initially banned from Jerusalem. By 1167, small numbers had returned, but lived under severe restrictions.</p>
+
+                <h4>Life Under Multiple Masters</h4>
+                <p>Jewish communities existed throughout the region, their treatment varying dramatically depending on whether they lived under Christian or Muslim rule. Generally, Jews fared better under Muslim governance, which provided dhimmi status—second-class but legally protected subjects. Under crusader rule, Jews faced more arbitrary persecution and fewer legal protections.</p>
+
+                <ul>
+                    <li>Jews served as intermediaries between Christian and Muslim worlds, their multilingual skills valued for trade and diplomacy</li>
+                    <li>Rabbinical scholars in Cairo, Damascus, and Baghdad maintained scholarly networks despite political chaos</li>
+                    <li>The Karaite and Rabbinic Jewish communities sometimes found themselves on opposite sides of political conflicts</li>
+                    <li>Jewish merchants facilitated the spice trade that enriched both crusader and Muslim territories</li>
+                </ul>
+
+                <div class="quote-box">
+                    "Between the sword of the Christian and the sword of the Saracen, we survive through God's grace and our ability to serve whoever holds power. We remember Jerusalem was ours long before either of them arrived."
+                </div>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Eastern Christians: The Forgotten Allies</h3>
+                <p>The crusaders found the Holy Land's Christian communities—Orthodox Greeks, Armenians, Jacobites, Maronites, and others—to be awkward allies at best. These ancient communities had survived Muslim rule for centuries through accommodation and negotiation, and viewed the Latin crusaders as disruptive newcomers.</p>
+
+                <h4>Theological and Cultural Divides</h4>
+                <p>The Great Schism of 1054 had split Christianity into Catholic and Orthodox branches, and these wounds were still fresh. Latin clergy installed by crusaders displaced Orthodox patriarchs, creating resentment that sometimes made Eastern Christians prefer Muslim rule to Latin Christian occupation.</p>
+
+                <ul>
+                    <li>The Latin Patriarch of Jerusalem held authority over churches and monasteries previously administered by Orthodox clergy</li>
+                    <li>Armenian Christians maintained relative independence in Cilicia (Lesser Armenia), bordering the Crusader states</li>
+                    <li>Despite the friction, Maronite Christians largely supported the Latins, adopting Roman liturgy and military alliances</li>
+                    <li>Intermarriage between European and local Christians was common, leading to a new 'Levantine' culture that blurred lines</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="templars" class="exhibition-page">
+            <button class="back-button" onclick="showPage('landing')">← Return to Hall</button>
+            
+            <div class="page-header">
+                <h2>The Templar Order</h2>
+                <div class="subtitle">Warrior Monks and the Military Machine</div>
+            </div>
+
+            <div class="content-section">
+                <h3>The Birth of the Warrior Monk</h3>
+                <p>Officially known as the Poor Fellow-Soldiers of Christ and of the Temple of Solomon, the Knights Templar were founded in 1119 to protect Christian pilgrims traveling to the Holy Land. They were the first and most renowned of the military religious orders, seamlessly blending monastic vows with the profession of arms. By 1167, their reputation for piety and ferocity on the battlefield was unmatched, and their ranks included some of the most formidable fighters in the Latin East.</p>
+                
+                <div class="quote-box">
+                    "A Templar, whether riding or walking, desires only to smite the wicked and to save the pious. He is a lion in war, but a lamb in the cloister."
+                    <br>— *Bernard of Clairvaux, In Praise of the New Knighthood*
+                </div>
+
+                <h4>Vows of Faith, Oaths of War</h4>
+                <p>Templars took the standard monastic vows of poverty, chastity, and obedience, but added a fourth, unique oath: to protect the Holy Land and its pilgrims. They lived under a strict *Rule* created by Bernard of Clairvaux, which forbade gambling, hunting, and displays of vanity. Their discipline and religious conviction made them invaluable shock troops in the Crusader army, always the first to charge and the last to retreat.</p>
+
+                <ul>
+                    <li>The Order answered only to the Pope, giving them political independence from local kings and bishops.</li>
+                    <li>The Grand Master, resident in Jerusalem, commanded the Order's vast forces and resources.</li>
+                    <li>Membership was split between Knights (noble-born, wore white mantles), Sergeants (non-noble, wore brown mantles), and Chaplains.</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The Armaments of Faith</h3>
+                <p>The Templar Knight was an armored siege engine on horseback. Strict regulations governed what a knight could wear and carry, emphasizing utility, quality, and uniformity. The iconic white mantle with the red cross was both a uniform and a statement—symbolizing purity of life and the willingness to shed blood for Christ.</p>
+                
+                <p>Their armament was meticulously maintained and often superior to that of secular knights. The sheer discipline in equipping an entire fighting force contributed significantly to their military effectiveness.</p>
+
+                <img src="templar diagram.JPG" alt="A detailed diagram showing the typical weaponry and armor of a Knight Templar from the mid-12th century, including a helmet, chainmail, sword, shield, and lance." class="exhibit-image">
+                <div class="image-caption">
+                    Typical Armament of a Knight Templar (circa 1167 AD). 
+                </div>
+
+                <h4>The Weapons of the Cross</h4>
+                <ul>
+                    <li>**The Kite Shield:** Large, tapering, and emblazoned with the Order's black and white *Beauseant* banner or, later, the red cross.</li>
+                    <li>**The Lance and Sword:** The primary weapons were a heavy, couched lance for the initial charge, followed by the straight, double-edged crusader sword.</li>
+                    <li>**Chainmail (Hauberk):** Provided excellent protection, often supplemented by a *gambeson* (padded jacket) underneath for cushioning.</li>
+                    <li>**The *Beauseant*:** The famous black and white banner, representing the Templars' motto: "White to our friends, black to our enemies." Losing the banner was grounds for execution.</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The World's First International Bank</h3>
+                <p>Beyond the battlefield, the Templars managed a colossal financial network that funded their military operations and the flow of pilgrims. Their castles and preceptories across Europe served as safe-houses and collection points for vast sums of wealth donated by European nobles.</p>
+
+                <p>They pioneered a form of early banking, allowing pilgrims to deposit funds in Paris and withdraw them in Jerusalem using a coded letter of credit. This system eliminated the need for pilgrims to carry gold across dangerous routes, solidifying the Templars' power and making them indispensable to the economies of Europe and the Holy Land.</p>
+            </div>
+        </div>
+
+        <div id="saracens" class="exhibition-page">
+            <button class="back-button" onclick="showPage('landing')">← Return to Hall</button>
+            <div class="page-header">
+                <h2>The Saracen Perspective</h2>
+                <div class="subtitle">Unity, Jihad, and the Islamic Response</div>
+            </div>
+
+            <div class="content-section">
+                <h3>The Call for Unification</h3>
+                <p>In 1167, the term "Saracen" was the common Frankish (Crusader) name for the Muslim inhabitants of the Near East. From the Muslim point of view, the Crusades were an unholy invasion (*ghazwa*) by foreign occupiers. For the first fifty years, a fractured Islamic world struggled to respond coherently. It was the rise of one man, Nur ad-Din Zengi, that began to change everything, unifying the Muslims of Syria and rallying them to the concept of *jihad*.</p>
+                
+                <div class="quote-box">
+                    "When God grants us victory over the Franks, all that is dear to us is worthless compared to the recovery of Jerusalem."
+                    <br>— *Nur ad-Din Zengi*
+                </div>
+
+                <h4>The Architect of Islamic Resistance</h4>
+                <p>Nur ad-Din, based in Damascus and Aleppo, was a pious ruler who systematically sought to consolidate the disparate Muslim emirates into a single, formidable power. He used his authority to promote a doctrine of *jihad*—not as an opportunistic war of conquest, but as a religious duty to defend Islam and recover lost holy sites, first and foremost Jerusalem. His consolidation of power meant that by 1167, the Crusader States were almost entirely surrounded by a cohesive Muslim enemy.</p>
+
+                <ul>
+                    <li>He focused on internal reform, building madrasas (religious schools) to reinforce Sunni orthodoxy.</li>
+                    <li>His campaign to capture Fatimid Egypt—the region's great political and economic prize—was in full swing.</li>
+                    <li>He appointed the Kurdish general Shirkuh, who in turn brought his young nephew, Saladin, to prominence.</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The Saracen Military Machine</h3>
+                <p>The strength of the Muslim armies lay in their superior light cavalry, mobility, and highly flexible tactics, which sharply contrasted with the Crusaders' reliance on heavy, armored shock troops. A well-executed Saracen strategy was often to engage in skirmishes, feign retreat, and then use the mobility of their horses and devastating archery to isolate and surround the heavily armored Frankish knights, who struggled in the heat and terrain.</p>
+                
+                <img src="saracen warrior with bow.JPG" alt="A depiction of a Saracen light cavalry archer, showing the curved bow and lighter, flexible armor." class="exhibit-image">
+                <div class="image-caption">
+                    Saracen Light Cavalry Archer. This troop type was crucial for harassment and weakening Crusader formations before a decisive clash. 
+                </div>
+
+                <h4>Key Military Strengths</h4>
+                <ul>
+                    <li>**Mobility:** Lightly armored, highly trained Turkish and Kurdish cavalry could outmaneuver the Frankish knights in open battle.</li>
+                    <li>**Archery:** The composite bow was the weapon of choice, offering high firing speed and accuracy from horseback.</li>
+                    <li>**Infantry:** Although less glamorous, highly disciplined foot soldiers and skirmishers, often equipped with curved scimitars or sabers, were used for close-quarters fighting and siege operations.</li>
+                </ul>
+
+                <img src="saracen warrior with sword.JPG" alt="A depiction of a Saracen warrior equipped with a curved sword (sayf) and light mail armor, typical of close-quarters combatants." class="exhibit-image">
+                <div class="image-caption">
+                    Saracen Infantryman. Equipped for speed and close-quarters combat with a sword and shield. 
+                </div>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Saladin: The Shadow of the Future</h3>
+                <p>While Nur ad-Din was the established leader in 1167, a figure was rising in his shadow: Salah ad-Din Yusuf ibn Ayyub, known to the West as Saladin. In this very year, Saladin served as second-in-command under his uncle, Shirkuh, during the decisive campaigns in Egypt. His political acumen and military genius were quickly becoming apparent.</p>
+
+                <p>The control of Egypt was the critical turning point. When Nur ad-Din's forces secured Cairo, they gained access to the immense wealth and grain harvests of the Nile. This resource base, combined with the unified power of Syria, created the geopolitical colossus that would, in the following decades, finally crush the Crusader Kingdom of Jerusalem. Saladin’s rise was the quiet beginning of the end for the Frankish dream.</p>
+            </div>
+        </div>
+
+        <div id="sacred-sites" class="exhibition-page">
+            <button class="back-button" onclick="showPage('landing')">← Return to Hall</button>
+            <div class="page-header">
+                <h2>Sacred Ground</h2>
+                <div class="subtitle">The Collision of Three Faiths</div>
+            </div>
+
+            <div class="content-section">
+                <h3>The Church of the Holy Sepulchre: The Ultimate Prize</h3>
+                <p>For the Crusaders, this site was the single, non-negotiable reason for their entire enterprise. Located in the Christian Quarter, the Church of the Holy Sepulchre is traditionally believed to contain both **Calvary (Golgotha)**, the site of Jesus's crucifixion, and the **Aedicule**, the tomb from which he rose. Its capture in 1099 marked the culmination of the First Crusade.</p>
+                
+                <p>During the Latin Kingdom era (1099–1187), the Crusaders heavily rebuilt and consolidated the various shrines under one magnificent Romanesque structure, making it the seat of the Latin Patriarch and the most heavily protected site in the entire kingdom. The Crusader Kings were crowned here, not in the Dome of the Rock.</p>
+                
+                <img src="church of holy sepulchre.JPG" alt="Exterior view of the Church of the Holy Sepulchre" class="exhibit-image">
+                <div class="image-caption">The Church of the Holy Sepulchre, the heart of the Latin Kingdom and the goal of every pilgrimage.</div>
+
+                <ul>
+                    <li>**Golgotha:** Site of the Crucifixion, contained within the church walls.</li>
+                    <li>**The Aedicule:** The tomb of Christ, constantly thronged by pilgrims.</li>
+                    <li>**The Latin Patriarchate:** The spiritual and political headquarters of the Catholic Church in the Holy Land.</li>
+                </ul>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>The Temple Mount (Haram al-Sharif): A Spiritual Fortress</h3>
+                <p>The vast plateau in the center of the city was, and remains, the holiest site in Judaism (the location of the First and Second Temples) and the third holiest site in Islam. The Crusaders seized the area and transformed its two main buildings for Christian use, renaming the entire compound the "Temple of the Lord."</p>
+
+                <h4>Templum Domini (The Dome of the Rock)</h4>
+                <p>The magnificent golden dome was converted into a Latin Christian church. The Crusaders placed a cross atop the dome and installed an altar, using the structure to house holy relics and celebrate the liturgy. Its unique, octagonal design was so inspiring it was later replicated in various European churches, including the famous Temple Church in London.</p>
+                
+                <img src="temple domini.JPG" alt="The Dome of the Rock, converted by the Crusaders into the Templum Domini" class="exhibit-image">
+                <div class="image-caption">The Dome of the Rock, which the Crusaders referred to as the *Templum Domini*.</div>
+
+                <h4>Templum Salomonis (Al-Aqsa Mosque)</h4>
+                <p>The long, pillared Al-Aqsa Mosque at the southern end of the platform became the military and residential headquarters for the newly formed **Knights Templar**. The Order drew its name, "Poor Fellow-Soldiers of Christ and of the Temple of Solomon," from their barracks in this supposed location of the biblical Temple of Solomon. The mosque's basement vaults, known as "Solomon's Stables," housed their horses and supplies.</p>
+                
+                <img src="al aqsa mosque.JPG" alt="Al-Aqsa Mosque, which served as the headquarters for the Knights Templar" class="exhibit-image">
+                <div class="image-caption">The Al-Aqsa Mosque, known as the *Templum Salomonis* and headquarters of the Knights Templar.</div>
+
+                <div class="divider">✦ ✦ ✦</div>
+
+                <h3>Mount Zion and Pilgrimage Sites</h3>
+                <p>Located outside the main city walls but still vital to the Christian faith, Mount Zion was a major focus for pilgrims and the Latin Kingdom's ecclesiastical infrastructure.</p>
+
+                <ul>
+                    <li>**The Cenacle (Room of the Last Supper):** This site was fiercely protected. Crusaders rebuilt the chamber believed to be where Christ held the Last Supper with his disciples, and it served as a major pilgrimage focal point.</li>
+                    <li>**The Tomb of David:** The Cenacle stands directly above a spot revered by Jews as the burial site of King David. The Crusaders also protected this site, acknowledging its sacred history.</li>
+                    <li>**The Via Dolorosa and Gethsemane:** The "Way of Sorrow" was the route Jesus took to his crucifixion. Monasteries and churches, like the Church of Saint Anne, were established along this path and near the Garden of Gethsemane on the Mount of Olives, supporting the influx of pious European pilgrims who followed Christ's final steps.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.landing-page, .exhibition-page').forEach(page => {
+                page.style.display = 'none';
+            });
+            // Show the requested page
+            document.getElementById(pageId).style.display = 'block';
+            window.scrollTo(0, 0); // Scroll to top when changing page
+        }
+
+        // Initialize the view to the landing page on load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('landing');
+        });
+    </script>
+</body>
+</html>
